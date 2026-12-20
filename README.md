@@ -38,3 +38,15 @@ have no such check. New v3 saves cannot be loaded by the original v2.1 mod.
 Target: Verdite 2 **v0.7.0**. The mod was compiled against the release's
 runtime APIs, but gameplay has not been tested because a game disc was not
 available. Back up saves before trying it.
+
+## Creating a release
+
+Update the version in `mod.json` and `CodeVersion` in `QuickSave.cs`, then
+push a matching tag. For example, for version `2.1-custom.2`:
+
+```sh
+git tag v2.1-custom.2
+git push origin v2.1-custom.2
+```
+
+GitHub Actions packages the mod and creates the release automatically.
